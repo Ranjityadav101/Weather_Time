@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+    <h2>Welcome to Weather Dashboard</h2>
+    <p>Check the latest weather updates for your city.</p>
+
+    <form method="post">
+        {% block content %}
+        <input type="text" name="city" placeholder="Enter city name">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if weather_data %}
+        <h3>Weather in {{ weather_data.city }}</h3>
+        <p>Temperature: {{ weather_data.temperature }}°C</p>
+        <p>Condition: {{ weather_data.condition }}</p>
+    {% endif %}
+{% endblock content %}
